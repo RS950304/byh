@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2 音乐自测</title>
+<style>
+  :root { --bg:#141d30; --panel:#1c2740; --ink:#e9e6dc; --muted:#a3abbd; --line:#34436a; --gold:#f2c76a; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.6 "Microsoft YaHei",sans-serif; }
+  main { max-width:900px; margin:auto; padding:20px 16px 60px; }
+  h1 { font-size:20px; color:var(--gold); margin:0 0 4px; }
+  button { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 11px; margin:3px; cursor:pointer; font:inherit; }
+  #hud { font:16px Consolas,monospace; margin:10px 0; }
+  #dial { width:220px; height:220px; display:block; margin:8px 0; }
+  pre { background:#0f1626; border:1px solid var(--line); border-radius:8px; padding:8px 10px; height:360px; overflow:auto; font:12px/1.5 Consolas,monospace; white-space:pre; }
+</style>
+</head>
+<body>
+<main>
+  <h1>v2 音乐自测（不依赖画面）</h1>
+  <div style="color:var(--muted)">合成的谱：草（含花、台地）→ 雪 → 宽水 → 留白，另有一条细溪；立件 小松 / 苔石 / 小灯 / 雪人（雪人挨着灯）。圆盘上是岛（按 pos 转），上方竖线 = 经线。</div>
+  <div>
+    <button id="wind">拧钥匙（8 下）并播放</button>
+    <button id="pause">暂停</button><button id="resume">恢复</button><button id="stop">停</button>
+    速度 <button data-sp="0">16 s</button><button data-sp="1">12 s</button><button data-sp="2">9 s</button>
+    <button id="scoreA">谱 A</button><button id="scoreB">谱 B（全雪 → 小调）</button><button id="scoreE">空盒子</button>
+    <button id="prev">试听小灯·第 6 带</button>
+  </div>
+  <div id="hud">—</div>
+  <canvas id="dial" width="440" height="440"></canvas>
+  <pre id="log"></pre>
+</main>
+<script type="module" src="./test.js"></script>
+</body>
+</html>

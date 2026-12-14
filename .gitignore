@@ -1,0 +1,8 @@
+node_modules
+dist
+review/shots
+*.log
+review/playtest/dist2
+.env.local
+# 试听录音体积大、可由各目录脚本重渲，不进库
+lab/review/**/*.wav

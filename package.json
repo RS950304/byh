@@ -1,0 +1,21 @@
+{
+  "name": "musicbox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5210 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5211 --strictPort",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "wish": "node server/wish/server.mjs",
+    "wish:test": "node server/wish/test.mjs"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.18.1",
+    "vite": "^5.4.21"
+  }
+}

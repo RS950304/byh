@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>fx 反应演出自测</title>
+<style>
+  #fxp { position: fixed; right: 10px; top: 10px; width: 310px; max-height: calc(100vh - 20px); overflow: auto; color: #d9dcf2; font: 12px/1.5 "Microsoft YaHei", Consolas, monospace; background: rgba(10, 14, 30, .82); padding: 8px 10px; border-radius: 8px; z-index: 20; }
+  #fxp h4 { margin: 6px 0 4px; font-size: 12px; color: #ffcf7a; }
+  #fxp .r { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; margin: 2px 0; }
+  #fxp .r b { width: 70px; font-weight: normal; }
+  #fxp button { width: auto; height: 22px; border-radius: 5px; border: 1px solid #4a5290; background: #2a3060; color: #e8eaff; font: 11px "Microsoft YaHei"; padding: 0 6px; cursor: pointer; }
+  #fxp button:hover { transform: none; background: #3a4290; }
+  #fxp pre { margin: 4px 0 0; white-space: pre-wrap; color: #aeb4dc; font: 11px/1.4 Consolas, monospace; }
+  body.capture #fxp { display: none; }
+</style>
+</head>
+<body>
+<div id="fxp"></div>
+<script type="module" src="/src/v2/fx/test.js"></script>
+</body>
+</html>

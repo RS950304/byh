@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>八音盒 · 笔刷地形样板</title>
+<link rel="icon" href="data:," />
+<style>
+  :root { --bar: #232847; --bar2: #2d3358; --ink: #14162a; --cream: #f4ecd8; --on: #ffcf7a; }
+  html, body { margin: 0; height: 100%; background: #0b0f22; overflow: hidden; touch-action: none; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #ui { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; user-select: none; -webkit-user-select: none; max-width: calc(100vw - 16px); }
+  .bar { display: flex; gap: 6px; padding: 8px 10px; background: var(--bar); border: 2px solid #3a4170; border-radius: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.35); align-items: center; flex-wrap: wrap; justify-content: center; }
+  .sep { width: 2px; height: 34px; background: #3a4170; border-radius: 1px; margin: 0 4px; }
+  button { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 2.5px solid var(--ink); padding: 0; cursor: pointer; display: grid; place-items: center; transition: transform .12s ease, box-shadow .12s ease; -webkit-tap-highlight-color: transparent; }
+  button svg { width: 30px; height: 30px; }
+  button:hover { transform: translateY(-2px); }
+  button.on { transform: translateY(-4px) scale(1.08); box-shadow: 0 0 0 3px var(--on), 0 0 18px rgba(255, 200, 110, .55); }
+  button .tip { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 11px; color: #c9cdea; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; }
+  button:hover .tip, button.on .tip { opacity: 1; }
+  .row2 { display: flex; gap: 10px; align-items: center; padding: 6px 14px; background: var(--bar); border: 2px solid #3a4170; border-radius: 16px; color: #dfe2f6; font-size: 13px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 130px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #ffcf7a, #ffcf7a) no-repeat #15182e; background-size: 50% 100%; outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--cream); border: 2px solid var(--ink); }
+  .act { width: 38px; height: 38px; }
+  .act svg { width: 24px; height: 24px; }
+  .txt { white-space: nowrap; width: auto; height: 30px; border-radius: 15px; padding: 0 12px; font-size: 12px; color: var(--ink); background: #c9cdea; border-width: 2px; font-family: inherit; }
+  #hint { position: fixed; left: 16px; top: 14px; color: #9aa1cf; font-size: 12px; line-height: 1.6; pointer-events: none; }
+  @media (max-width: 640px) {
+    button { width: 40px; height: 40px; } button svg { width: 26px; height: 26px; }
+    .bar { gap: 5px; padding: 6px 8px; border-radius: 18px; }
+    .sep { display: none; }
+    button .tip { display: none; }
+    input[type=range] { width: 110px; }
+    #hint { font-size: 11px; }
+  }
+  body.capture #hint { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hint">空白处拖动：旋转　滚轮 / 双指：缩放<br />选立件后点地面放下，再点它可拿起</div>
+<div id="ui">
+  <div class="row2">
+    <span style="white-space:nowrap">笔刷</span><input id="size" type="range" min="0.35" max="2.2" step="0.05" value="0.95" />
+    <button class="act" data-act="undo" title="撤销" style="background:#e58a5b"><svg viewBox="0 0 32 32" fill="none" stroke="#14162a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 L5 14 L10 19"/><path d="M6 14 H19 a7 7 0 0 1 0 14 H14"/></svg></button>
+    <button class="txt" data-act="demo">示范</button>
+    <button class="txt" data-act="clear">清空</button>
+  </div>
+  <div class="bar">
+    <button data-tool="grass" class="on" style="background:#7fae6a"><svg viewBox="0 0 32 32" fill="#c9e08f" stroke="#14162a" stroke-width="2" stroke-linejoin="round"><path d="M8 27 C8 19 6 13 4 9 C9 13 11 19 12 27Z"/><path d="M13 27 C13 17 14 10 16 4 C18 10 19 17 19 27Z"/><path d="M20 27 C21 19 24 13 28 9 C26 14 24 20 24 27Z"/></svg><span class="tip">草</span></button>
+    <button data-tool="flower" style="background:#b9a6d8"><svg viewBox="0 0 32 32" stroke="#14162a" stroke-width="2"><path d="M16 18 V29" fill="none" stroke-linecap="round"/><g fill="#fffaf0"><circle cx="16" cy="7.5" r="4.3"/><circle cx="23.5" cy="12.5" r="4.3"/><circle cx="21" cy="20" r="4.3"/><circle cx="11" cy="20" r="4.3"/><circle cx="8.5" cy="12.5" r="4.3"/></g><circle cx="16" cy="14" r="3.6" fill="#f4c64e"/></svg><span class="tip">花丛</span></button>
+    <button data-tool="snow" style="background:#dfe8f7"><svg viewBox="0 0 32 32" fill="none" stroke="#14162a" stroke-width="2.4" stroke-linecap="round"><path d="M16 4 V28 M5.6 10 L26.4 22 M5.6 22 L26.4 10"/><path d="M12.5 6 L16 9 L19.5 6 M12.5 26 L16 23 L19.5 26 M5 14.5 L9.3 12 L8.2 7.6 M27 17.5 L22.7 20 L23.8 24.4 M5 17.5 L9.3 20 L8.2 24.4 M27 14.5 L22.7 12 L23.8 7.6"/></svg><span class="tip">雪</span></button>
+    <button data-tool="water" style="background:#6cb3c2"><svg viewBox="0 0 32 32" stroke="#14162a" stroke-width="2.2" stroke-linejoin="round"><path d="M16 3 C11 11 8 15 8 19.5 a8 8 0 0 0 16 0 C24 15 21 11 16 3Z" fill="#d3f1f2"/><path d="M11.5 20 q2.2 -2 4.5 0 t4.5 0" fill="none" stroke-linecap="round"/></svg><span class="tip">溪流</span></button>
+    <button data-tool="path" style="background:#d1a57a"><svg viewBox="0 0 32 32" fill="none" stroke="#14162a" stroke-width="2.4" stroke-linecap="round"><path d="M9 29 C9 22 22 22 21 16 C20 11 11 12 12 7 C12.5 4.5 16 3.5 19 3.5" stroke-width="7" stroke="#14162a"/><path d="M9 29 C9 22 22 22 21 16 C20 11 11 12 12 7 C12.5 4.5 16 3.5 19 3.5" stroke-width="3.4" stroke="#f3dcb8"/></svg><span class="tip">小路</span></button>
+    <span class="sep"></span>
+    <button data-tool="raise" style="background:#a3a6bd"><svg viewBox="0 0 32 32" stroke="#14162a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 27 L11 15 L15 19 L21 10 L29 27Z" fill="#e7e5ee"/><path d="M24 9 V2.5 M21 5.5 L24 2.5 L27 5.5" fill="none"/></svg><span class="tip">抬高</span></button>
+    <button data-tool="dig" style="background:#8c7b9c"><svg viewBox="0 0 32 32" stroke="#14162a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12 C9 12 10 24 16 24 C22 24 23 12 29 12 V27 H3Z" fill="#cdbcd9"/><path d="M16 4 V15 M13 12 L16 15 L19 12" fill="none"/></svg><span class="tip">挖低</span></button>
+    <button data-tool="erase" style="background:#e9a3a8"><svg viewBox="0 0 32 32" stroke="#14162a" stroke-width="2.2" stroke-linejoin="round"><path d="M6 20 L17 9 L26 18 L17 27 H11Z" fill="#fde6e4"/><path d="M11.5 14.5 L20.5 23.5" fill="none"/><path d="M17 27 H28" fill="none" stroke-linecap="round"/></svg><span class="tip">橡皮</span></button>
+    <span class="sep"></span>
+    <button data-tool="tree" style="background:#4f8a62"><svg viewBox="0 0 32 32" stroke="#14162a" stroke-width="2" stroke-linejoin="round"><path d="M15 29 L15.5 18 L17 18 L17.5 29Z" fill="#8a5a3a"/><circle cx="16" cy="9" r="5.5" fill="#a7d07c"/><circle cx="10" cy="15" r="5" fill="#86b86a"/><circle cx="22" cy="15" r="5" fill="#86b86a"/><path d="M12 6 q2-2 4-1" fill="none" stroke="#f4f7fc" stroke-width="2.4" stroke-linecap="round"/></svg><span class="tip">树</span></button>
+    <button data-tool="stone" style="background:#9a9ab8"><svg viewBox="0 0 32 32" stroke="#14162a" stroke-width="2" stroke-linejoin="round"><path d="M4 25 C3 17 8 10 15 10 C23 10 29 15 28 25Z" fill="#ddd5cf"/><path d="M7 16 C10 11 20 9 25 15 C21 14 18 16 15 15 C12 14 10 17 7 16Z" fill="#a9c56a"/></svg><span class="tip">苔石</span></button>
+    <button data-tool="lamp" style="background:#f0b36a"><svg viewBox="0 0 32 32" stroke="#14162a" stroke-width="2" stroke-linejoin="round"><path d="M16 17 V29 M12 29 H20" fill="none" stroke-linecap="round"/><path d="M11 6 L21 6 L19 3 L13 3Z" fill="#3b3a4a"/><rect x="11.5" y="6" width="9" height="10" fill="#ffe7a8"/><path d="M11 16 H21" /></svg><span class="tip">路灯</span></button>
+    <button data-tool="snowman" style="background:#cfdcf2"><svg viewBox="0 0 32 32" stroke="#14162a" stroke-width="2"><circle cx="16" cy="22" r="7" fill="#fff"/><circle cx="16" cy="11" r="5" fill="#fff"/><path d="M11 15.5 H21" stroke="#d8432b" stroke-width="3" stroke-linecap="round"/><path d="M16 11 L20 12" stroke="#f08a2c" stroke-width="2.4" stroke-linecap="round"/><path d="M12 6 H20 M13.5 6 V2.5 H18.5 V6" fill="#2a2532"/></svg><span class="tip">雪人</span></button>
+  </div>
+</div>
+<script>if (location.search.includes('capture')) document.body.classList.add('capture');</script>
+<script type="module" src="./main.js"></script>
+<script>
+  const sz = document.getElementById('size');
+  const paint = () => { const p = (sz.value - sz.min) / (sz.max - sz.min) * 100; sz.style.backgroundSize = p + '% 100%'; };
+  sz.addEventListener('input', paint); paint();
+</script>
+</body>
+</html>

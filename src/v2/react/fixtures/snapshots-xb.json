@@ -1,0 +1,276 @@
+{
+ "示范盒": {
+  "reactions": [
+   "N1:1[1]<1",
+   "N2:4[48]<4",
+   "N3:13",
+   "N12:7",
+   "N18:10",
+   "N18:11",
+   "N19:3<4"
+  ],
+  "wonders": [],
+  "near": [
+   "festive:13:missing?lit",
+   "N3:9:far@0.01",
+   "N5:13:far@0.11",
+   "N12:1:far@0.27",
+   "N1:7:far@0.36",
+   "N2:11:far@0.57"
+  ],
+  "gifts": [],
+  "ice": [
+   "1463:48"
+  ],
+  "light": [],
+  "top": null
+ },
+ "极光·星星": {
+  "reactions": [
+   "N2:1[46]<1",
+   "N2:2[50]<2",
+   "N12:3<2",
+   "N19:1<2"
+  ],
+  "wonders": [
+   "aurora:c944/star*"
+  ],
+  "near": [],
+  "gifts": [],
+  "ice": [
+   "944:96*"
+  ],
+  "light": [],
+  "top": "aurora"
+ },
+ "极光·接力": {
+  "reactions": [
+   "N6:3<4",
+   "N2:1[46]<1",
+   "N2:2[50]<2",
+   "N3:3<2",
+   "N12:4",
+   "N5:3<4",
+   "N19:1<2"
+  ],
+  "wonders": [
+   "aurora:c944/relay*",
+   "festive:p3/lamp"
+  ],
+  "near": [
+   "N4:3:blocked!4"
+  ],
+  "gifts": [],
+  "ice": [
+   "944:96*"
+  ],
+  "light": [
+   "3:warm1"
+  ],
+  "top": "aurora"
+ },
+ "节日树·灯": {
+  "reactions": [
+   "N6:1<2",
+   "N3:1",
+   "N5:1<2"
+  ],
+  "wonders": [
+   "festive:p1/lamp*"
+  ],
+  "near": [],
+  "gifts": [],
+  "ice": [],
+  "light": [
+   "1:warm1"
+  ],
+  "top": "festive"
+ },
+ "节日树·星": {
+  "reactions": [
+   "N3:1",
+   "N5:1<2"
+  ],
+  "wonders": [
+   "festive:p1/star*"
+  ],
+  "near": [],
+  "gifts": [],
+  "ice": [],
+  "light": [
+   "1:cold1"
+  ],
+  "top": "festive"
+ },
+ "节日树·雪松": {
+  "reactions": [
+   "N1:2[52]<2",
+   "N6:1<2",
+   "N3:1<2",
+   "N4:1",
+   "N12:2<2",
+   "N5:1<2"
+  ],
+  "wonders": [
+   "festive:p1/cedar*"
+  ],
+  "near": [],
+  "gifts": [],
+  "ice": [],
+  "light": [
+   "1:warm1"
+  ],
+  "top": "festive"
+ },
+ "差一点·远": {
+  "reactions": [],
+  "wonders": [],
+  "near": [
+   "N5:1:far@0.3",
+   "N3:1:far@0.34"
+  ],
+  "gifts": [],
+  "ice": [],
+  "light": [],
+  "top": null
+ },
+ "差一点·被挡": {
+  "reactions": [
+   "N1:2[26]<2",
+   "N6:1<2",
+   "N3:1<2",
+   "N12:2<2",
+   "N5:1<2"
+  ],
+  "wonders": [],
+  "near": [
+   "N4:1:blocked!2",
+   "festive:1:missing?water"
+  ],
+  "gifts": [],
+  "ice": [],
+  "light": [
+   "1:warm1"
+  ],
+  "top": null
+ },
+ "暖区挡结冰": {
+  "reactions": [
+   "N1:1[46]<1",
+   "N2:2[48]<2",
+   "N12:1<1",
+   "N17:2<1"
+  ],
+  "wonders": [],
+  "near": [
+   "N2:2:blocked!1"
+  ],
+  "gifts": [],
+  "ice": [
+   "949:48"
+  ],
+  "light": [],
+  "top": null
+ },
+ "Fable 池子·4 雪人 + 星": {
+  "reactions": [
+   "N2:18[17]<18",
+   "N2:15[33]<15",
+   "N2:17[29]<17",
+   "N2:16[9]<16",
+   "N12:19<15,16,17",
+   "N19:18<15",
+   "N19:17<16"
+  ],
+  "wonders": [
+   "aurora:c1525/star*"
+  ],
+  "near": [],
+  "gifts": [],
+  "ice": [
+   "1525:88*"
+  ],
+  "light": [],
+  "top": "aurora"
+ },
+ "Fable 池子·1 雪人 + 星": {
+  "reactions": [
+   "N2:15[48]<15",
+   "N12:19<15"
+  ],
+  "wonders": [],
+  "near": [
+   "aurora:c1575:missing?size>snowman"
+  ],
+  "gifts": [],
+  "ice": [
+   "1575:48*"
+  ],
+  "light": [],
+  "top": null
+ },
+ "节日树·只有融水（缺水）": {
+  "reactions": [
+   "N1:2[52]<2",
+   "N6:1<2",
+   "N3:1<2",
+   "N4:1",
+   "N12:2<2",
+   "N5:1<2"
+  ],
+  "wonders": [],
+  "near": [
+   "festive:1:missing?water"
+  ],
+  "gifts": [],
+  "ice": [],
+  "light": [
+   "1:warm1"
+  ],
+  "top": null
+ },
+ "平安夜·成立": {
+  "reactions": [
+   "N6:1<2",
+   "N3:1",
+   "N10:3<1",
+   "N12:4",
+   "N5:1<2"
+  ],
+  "wonders": [
+   "eve:p1/lamp*"
+  ],
+  "near": [],
+  "gifts": [
+   "3:sprout"
+  ],
+  "ice": [],
+  "light": [
+   "1:warm1"
+  ],
+  "top": "eve"
+ },
+ "平安夜·星只挨着": {
+  "reactions": [
+   "N6:1<2",
+   "N3:1",
+   "N10:3<4",
+   "N12:4",
+   "N5:1<2"
+  ],
+  "wonders": [
+   "festive:p1/lamp*"
+  ],
+  "near": [
+   "eve:1:missing?star>hang"
+  ],
+  "gifts": [
+   "3:confetti"
+  ],
+  "ice": [],
+  "light": [
+   "1:warm1"
+  ],
+  "top": "festive"
+ }
+}

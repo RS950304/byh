@@ -1,0 +1,10 @@
+import { launch, open, shot, frames, sleep, BASE } from './_lib.mjs';
+const phone = process.argv.includes('--phone');
+const W = phone ? 390 : 1440, H = phone ? 844 : 900;
+const browser = await launch(W, H);
+const { page, errs } = await open(browser, BASE + '?capture', { phone, W, H });
+await frames(page, 30);
+const info = await page.evaluate(() => ({ st: window.__v2.ritual.state, cue: window.__v2.companion.cue, face: window.__v2.companion.screen(), seal: window.__v2.ritual.sealScreen(), progs: window.__v2.ctx.renderer.info.programs.length, first: window.__v2.firstFramePrograms }));
+await shot(page, `smoke_${phone ? 'phone' : 'desk'}.jpg`);
+console.log(JSON.stringify({ info, errs: errs.slice(0, 8) }, null, 1));
+await browser.close();

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>立件特写</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1f2644; overflow: hidden; font-family: "Microsoft YaHei", system-ui, sans-serif; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #bar { position: fixed; left: 16px; top: 14px; display: flex; gap: 6px; }
+  #bar button { padding: 5px 12px; border-radius: 12px; border: 2px solid #3a4170; background: #232847; color: #dfe2f6; cursor: pointer; font: inherit; font-size: 13px; }
+  #bar button.on { border-color: #ffcf7a; }
+  #info { position: fixed; left: 16px; bottom: 14px; color: #9aa1cf; font-size: 12px; }
+  body.capture #bar, body.capture #info { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="bar">
+  <button data-v="lamp">路灯</button><button data-v="snowman">雪人</button><button data-v="pair">并排</button>
+  <button data-a="turn">转 90°</button><button data-a="sil">24px 剪影</button>
+</div>
+<div id="info"></div>
+<script type="module" src="./closeup.js"></script>
+</body>
+</html>

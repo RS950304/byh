@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C2 奇观演出 · 测试页</title>
+<link rel="icon" href="data:," />
+<style>
+  #c2 { position: fixed; left: 10px; top: 10px; z-index: 20; color: #d9dcf2; font: 12px/1.45 "Microsoft YaHei", system-ui, sans-serif; background: rgba(10, 14, 32, .82); padding: 8px 10px; border-radius: 8px; width: 300px; }
+  #c2 button { font: inherit; margin: 2px 2px 2px 0; padding: 2px 7px; border-radius: 5px; border: 1px solid #4a5080; background: #232847; color: #e8e6f6; cursor: pointer; }
+  #c2 button.on { background: #ffcf7a; color: #14162a; }
+  #c2 .row { margin: 3px 0; }
+  #c2 .k { color: #8f95c0; }
+  #c2log { white-space: pre-wrap; font: 11px/1.4 Consolas, monospace; color: #aab0d8; max-height: 190px; overflow: auto; margin-top: 4px; }
+  body.capture #c2, body.capture #ui, body.capture #hint, body.capture #toast { display: none !important; }
+</style>
+</head>
+<body>
+<div id="c2">
+  <div><b>C2 奇观演出</b> <span class="k">（假求值结果 = A 的真求值器；假圈时钟）</span></div>
+  <div class="row" id="c2scenes"></div>
+  <div class="row"><span class="k">步骤</span> <button data-a="prev">◀ 退回</button><button data-a="next">下一步 ▶（首演）</button><button data-a="resident">直接常驻</button></div>
+  <div class="row"><span class="k">播放</span> <button data-a="play">拧满（4 圈）</button><button data-a="stop">停</button>
+    <button data-a="lap0">圈1</button><button data-a="lap1">圈2</button><button data-a="lap2">圈3</button><button data-a="lap3">圈4</button><button data-a="lapn">不放</button></div>
+  <div class="row"><span class="k">手动</span> <button data-a="answer">答句</button><button data-a="cross">过线（全体）</button><button data-a="unwrap">拆礼物</button><button data-a="rewrap">包好</button><button data-a="seen">清「已发现」</button></div>
+  <div id="c2log"></div>
+</div>
+<script type="module" src="/src/v2/fx/wonder/test.js"></script>
+</body>
+</html>

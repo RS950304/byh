@@ -1,0 +1,20 @@
+// [sq4·2b] 诊断：跳到 hop 第 6 帧冻住，分别关掉 笔触贴图 / 干笔擦边 / 毛簇 / 三档色块，看身侧那块方的糊块跟着谁走
+import { launch, open, frames, sleep, BASE, shot, closeCam } from './_lib.mjs';
+const browser = await launch(1280, 960);
+const { page } = await open(browser, BASE + '?capture', { W: 1280, H: 960 });
+await page.addStyleTag({ content: '#ui,#toast,#hint,#recv,.toolbar{display:none!important}' });
+await frames(page, 20); await sleep(1000);
+await page.evaluate(() => { const c = window.__v2.companion; c._u = c.update; c.update = () => {}; window.__step = (dt) => c._u(dt, 0, 0); for (let i = 0; i < 120; i++) window.__step(1 / 60); });
+await closeCam(page, { rel: -0.9, dist: 8.5, pol: 1.36, h: 0.9, follow: true });
+await frames(page, 20);
+await page.evaluate(() => { window.__v2.companion.doAct('hop'); for (let t = 0; t < 0.1 + 6 * 0.1; t += 1 / 120) window.__step(1 / 120); });
+await frames(page, 6);
+const U = () => 'window.__v2.companion.squirrel.mat.userData';
+const set = (js) => page.evaluate(js);
+const clip = { x: 380, y: 300, width: 520, height: 460 };
+await shot(page, '_smear_0_base.png', clip);
+await set(`${U()}.U.uBrushDry.value = 0`); await frames(page, 3); await shot(page, '_smear_1_nodry.png', clip);
+await set(`${U()}.U.uBrushOn.value = 0`); await frames(page, 3); await shot(page, '_smear_2_nobrush.png', clip);
+await set(`${U()}.U.uBands.value = 0`); await frames(page, 3); await shot(page, '_smear_3_nobands.png', clip);
+await set(`${U()}.U.uBrushOn.value = 1; ${U()}.U.uBands.value = 0.58; ${U()}.U.uBrushDry.value = 0.26`); await frames(page, 3); await shot(page, '_smear_5_onlyclumpoff.png', clip);
+await browser.close();

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>%TITLE%</title>
+<meta name="description" content="%SUB%">
+<meta name="theme-color" content="#0F1828">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="%TITLE%">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="%TITLE%">
+<meta property="og:description" content="%SUB%">
+<meta property="og:url" content="%SITE%">
+<meta property="og:image" content="%SITE%og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%TITLE%">
+<meta name="twitter:description" content="%SUB%">
+<meta name="twitter:image" content="%SITE%og.jpg">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<style>
+html,body{margin:0;height:100%;background:#0F1828;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+canvas{display:block}
+/* 打开的第一屏：不等脚本，先有一片夜色和片名。只动 opacity 和 transform，主线程忙的时候也照样呼吸 */
+#boot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;pointer-events:none;color:#FBF3E0;text-align:center;
+ background:radial-gradient(120% 78% at 50% 42%,#223253 0%,#18243B 52%,#0F1828 100%);font-family:"LXGW WenKai","霞鹜文楷",KaiTi,STKaiti,"Kaiti SC","楷体",serif;transition:opacity .45s}
+#boot b{font-weight:400;font-size:44px;letter-spacing:.12em;text-indent:.12em;line-height:1.2;animation:boot-breathe 2.6s ease-in-out infinite}
+#boot i{width:9px;height:9px;border-radius:50%;background:#FFE08A;box-shadow:0 0 18px 7px rgba(255,184,102,.5);animation:boot-lamp 2.6s ease-in-out infinite}
+#boot p{margin:0;max-width:20em;padding:0 24px;font-size:17px;line-height:1.7;white-space:pre-line;display:none}
+#boot button{display:none;border:0;border-radius:23px;height:46px;padding:0 28px;font-size:18px;line-height:46px;font-family:inherit;background:#E0483A;color:#FBF3E0;cursor:pointer}
+#boot.off{opacity:0}
+#boot.say{pointer-events:auto;background:#0F1828}
+#boot.say b,#boot.say i{animation:none;opacity:.85}
+#boot.say p,#boot.btn button{display:block}
+@keyframes boot-breathe{0%,100%{opacity:.62}50%{opacity:1}}
+@keyframes boot-lamp{0%,100%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){#boot b,#boot i{animation-duration:6s}}
+</style>
+</head>
+<body>
+<div id="boot"><i></i><b>%TITLE%</b><p role="alert"></p><button type="button">重新打开</button></div>
+<script>
+// 加载屏，和打不开时的说明。脚本全没起来也要能说一句人话，所以写成老语法、不依赖任何东西
+(function () {
+  var el = document.getElementById('boot'), p = el.querySelector('p'), ready = false, shown = '';
+  var TEXT = {
+    webgl: '这台设备（或这个浏览器）画不出盒子。\n换系统自带的浏览器打开这个链接试试。\n盒子在链接里，不会丢。',
+    net: '没有加载完，可能是网络断了一下。\n再打开一次试试。',
+    old: '这个浏览器有点旧，盒子打不开。\n更新一下，或者换系统自带的浏览器打开。',
+    js: '盒子没能打开。\n重新打开一次；还是不行，换系统自带的浏览器试试。',
+    lost: '画面断了一下，正在接回来……',
+    lost2: '画面断了，没能自己接回来。\n点一下重新打开，摆好的东西都还在。'
+  };
+  function fade() { el.className = 'off'; setTimeout(function () { if (!shown) el.style.display = 'none'; }, 600); }
+  function say(kind, btn) { shown = kind; el.style.display = ''; p.textContent = TEXT[kind] || TEXT.js; el.className = 'say' + (btn ? ' btn' : ''); }
+  el.querySelector('button').onclick = function () { location.reload(); };
+  window.__boot = {
+    say: say,
+    hide: function () { shown = ''; fade(); },
+    // 第一帧画完：收起。now 为真时立刻（自动化截图）
+    done: function (now) { ready = true; if (shown) return; if (now) el.style.display = 'none'; else fade(); }
+  };
+  window.addEventListener('error', function (e) {
+    if (ready || shown) return;
+    var t = e.target, here = location.origin;
+    if (t && t.tagName === 'SCRIPT') { if (t.src && t.src.indexOf(here) === 0) say('net', 1); }
+    else if (e.filename && e.filename.indexOf(here) === 0) say(e.error instanceof SyntaxError ? 'old' : 'js', 1);
+  }, true);
+  if (!('noModule' in document.createElement('script'))) say('old', 0);
+})();
+</script>
+<script type="module" src="/src/app/index.js"></script>
+</body>
+</html>
